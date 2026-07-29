@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The cheap gate did all the work — Alex Tavor</title>
+<meta name="description" content="I built a methodology for changing code nobody can verify by reading, ran a controlled experiment against it, and stopped. The lesson is narrower than the method: validate your tests, and mutation testing is how.">
+<link rel="canonical" href="https://alextavor.github.io/the-cheap-gate-did-all-the-work/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The cheap gate did all the work">
+<meta property="og:description" content="I built a methodology for changing code nobody can verify by reading, ran a controlled experiment against it, and stopped. The lesson is narrower than the method: validate your tests, and mutation testing is how.">
+<meta property="og:url" content="https://alextavor.github.io/the-cheap-gate-did-all-the-work/">
+<meta property="og:site_name" content="Alex Tavor">
+<meta property="article:published_time" content="2026-07-29">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="The cheap gate did all the work">
+<meta name="twitter:description" content="I built a methodology for changing code nobody can verify by reading, ran a controlled experiment against it, and stopped.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<nav class="site-nav"><a href="/">← Alex Tavor</a></nav>
+<main class="wrap">
+<article>
+
+<h1>The cheap gate did all the work</h1>
+<p class="byline">Alex Tavor · July 2026</p>
+
+<p><a href="/it-worked-so-i-shut-it-down/">chdr</a> ended with a conclusion: implementation isn't the bottleneck, validating the design is. Proof-Driven Development is what I built next. A method, a CLI and a gate chain for changing code nobody can verify by reading, ending in a pass or a fail with an exit code. PDD built itself: every change to it went through its own gates, so it had a lot of use behind it before anything measured it.</p>
+
+<p>I built it, ran a controlled experiment against it, and the experiment is why it stopped.</p>
+
+<h2>The one thing worth taking from it</h2>
+
+<p>Validate your tests. Mutation testing is how.</p>
+
+<p>That is the whole lesson, and its impact was out of all proportion to everything else in the system. On the target codebase the mutation gate surfaced 7,227 surviving mutants, of which roughly 6,782 were killable at 93% precision, sampled at n=385. Every finder in the experiment, across both arms, produced 15 test-adequacy findings between them.</p>
+
+<p>On a different codebase, a public SDK with 226 stars, one module sat at 94% line coverage while about a third of the bugs I injected walked straight through its tests. Coverage counts lines the tests touched. Mutation counts bugs the tests would catch. Only the second one is the question you actually have.</p>
+
+<p>Everything else PDD carried was scaffolding around that.</p>
+
+<h2>How I tested it</h2>
+
+<p><a href="https://github.com/AlexTavor/pdd-experiment-cave">pdd-experiment-cave</a>: three arms against the Cave engine, R a raw agent, C chunked, P full PDD. Prompts frozen, commits pinned, a kill-condition declared before the run, blind adjudication by a separate judge, and a results schema written before any results existed.</p>
+
+<h2>What it said</h2>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th></th><th class="num">R (raw)</th><th class="num">P (full PDD)</th></tr></thead>
+<tbody>
+<tr><td>real issues</td><td class="num">37</td><td class="num">150</td></tr>
+<tr><td>precision</td><td class="num">97%</td><td class="num">97%</td></tr>
+<tr><td><strong>high-severity real</strong></td><td class="num"><strong>4</strong></td><td class="num"><strong>4</strong></td></tr>
+<tr><td>cost</td><td class="num">~$125</td><td class="num">~$484</td></tr>
+<tr><td>cost per real issue</td><td class="num">~$3.4</td><td class="num">~$3.2</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>P found four times as many issues for four times the money, and every one of the extra findings was medium or low. Both arms found the same four high-severity ones.</p>
+
+<p>Two of the static gates I wrote produced nothing usable: <code>cover-the-mirror</code> returned 0 real findings out of 36, <code>pin-values</code> 0 out of 4.</p>
+
+<h2>Why I stopped</h2>
+
+<p>The deterministic layer was doing the work, and the method wrapped around it was the expensive part. What the expense bought was more findings of the kind I did not need.</p>
+
+<p>Finishing the experiment meant paying for more runs to sharpen a number whose direction was already clear, and the part worth keeping could be pulled out on its own.</p>
+
+<h2>The limit of the evidence</h2>
+
+<p>I wrote a kill-condition before the run and then never checked it. Arm C never ran. Runs 2 and 3 never ran. I stopped after one run, on one codebase, with one model.</p>
+
+<p>So PDD was never killed by the rule I set for killing it. I stopped because the run pointed the same way and I did not want to pay for the rest. Read the results knowing the experiment is unfinished by its own design.</p>
+
+<h2>What survived</h2>
+
+<p><strong>Mutation grading</strong>, the part that earned its cost, now runs as a gate on my current project.</p>
+
+<p><strong>The discipline catalog</strong>, stripped of project vocabulary, as <a href="https://github.com/AlexTavor/engineering-discipline">engineering-discipline</a>. Every rule there exists because something went wrong on a real project and the rule stopped that class of thing recurring. Each one names the class it prevents, carries the case that produced it, and cites the commits it was recovered from.</p>
+
+<p><strong>The claims gate.</strong> A sentence in the docs states a fact about the repository and says what would make it false. When that becomes true, the build fails.</p>
+
+<p><strong>Tiers.</strong> Every rule says whether anything checks it. chdr's rules said one thing while its build enforced another, and nobody noticed for a long time. Putting the answer next to the rule makes that gap visible.</p>
+
+<h2>Where it led</h2>
+
+<p>The method is gone and the enforcement survived. The skills and the gate chain now run against a real project rather than against themselves, which tests them harder than another arm would have.</p>
+
+<p class="byline" style="margin-top:2.6rem">The experiment, including the results that argue against the method, is at <a href="https://github.com/AlexTavor/pdd-experiment-cave">pdd-experiment-cave</a>, with a <a href="https://alextavor.github.io/pdd-experiment-cave/">dashboard</a>.</p>
+
+</article>
+</main>
+</body>
+</html>

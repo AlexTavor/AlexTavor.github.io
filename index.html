@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alex Tavor</title>
-<meta name="description" content="Building reliable, observable systems, explaining the how. My Proof-Driven Development work.">
+<meta name="description" content="I build the tools other devs build with. Writing about what it takes to trust code an agent wrote, including the parts that did not work.">
 <link rel="canonical" href="https://alextavor.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Alex Tavor">
-<meta property="og:description" content="Building reliable, observable systems, explaining the how. My Proof-Driven Development work.">
+<meta property="og:description" content="I build the tools other devs build with. Writing about what it takes to trust code an agent wrote, including the parts that did not work.">
 <meta property="og:url" content="https://alextavor.github.io/">
 <link rel="stylesheet" href="/style.css">
 </head>
@@ -16,18 +16,36 @@
 <main class="wrap home">
 
 <h1>Alex Tavor</h1>
-<p class="tagline">Building reliable, observable systems, explaining the how</p>
+<p class="tagline">I build the tools other devs build with</p>
 
-<p class="intro">This is the page of my Proof-Driven-Development work - projects made with a tightly gated
-and constrained AI. This is an evolving, experimental methodology, and the page is often updated with
-new projects and findings.</p>
+<p class="intro">Fifteen years of authoring systems, visual editors, and the compilers and
+toolchains underneath them. Lately: what it takes to trust code an agent wrote, which comes down
+to whether the tests would catch a bug. I write up what I build, including the parts that did
+not work.</p>
 
 <p class="links"><a href="https://github.com/AlexTavor">GitHub</a> · <a href="https://www.linkedin.com/in/alextavor">LinkedIn</a></p>
 
 <div class="home-cols">
 
   <section class="col">
-    <h2>PDD</h2>
+    <h2>Writing</h2>
+    <ul>
+      <li>
+        <a class="title" href="/the-cheap-gate-did-all-the-work/">The cheap gate did all the work</a>
+        <span class="dek">I ran a controlled experiment against my own methodology and stopped it. What survived was the cheapest part.</span>
+      </li>
+      <li>
+        <a class="title" href="/it-worked-so-i-shut-it-down/">It worked, so I shut it down</a>
+        <span class="dek">Building an agentic coding orchestrator, and what working proved.</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="col">
+    <h2>Proof-Driven Development</h2>
+    <p class="dek">Concluded in July 2026. The <a href="/the-cheap-gate-did-all-the-work/">post-mortem</a>
+    says why, and the <a href="https://alextavor.github.io/pdd-experiment-cave/">experiment</a> is
+    the evidence. These are what it was.</p>
     <ul>
       <li>
         <a class="title" href="/pdd/">Explorer</a>
@@ -35,51 +53,15 @@ new projects and findings.</p>
         <a class="thumb-link" href="/pdd/"><img class="thumb" src="/assets/pdd-explorer.png" alt="The PDD Explorer, taxonomy view" loading="lazy"></a>
       </li>
       <li>
-        <a class="title" href="/build-plan/">Plan</a>
-        <span class="dek">The build plan as a live gantt: the method's own self-application, by phase, dependency, and critical path.</span>
-        <a class="thumb-link" href="/build-plan/"><img class="thumb" src="/assets/pdd-plan.png" alt="The PDD Plan gantt" loading="lazy"></a>
-      </li>
-      <li>
-        <a class="title" href="/gallery/">Gallery</a>
-        <span class="dek">The method run across real codebases, with the MAP findings per project.</span>
-        <a class="thumb-link" href="/gallery/"><img class="thumb" src="/assets/pdd-gallery.png" alt="The PDD Gallery, analysis results" loading="lazy"></a>
-      </li>
-      <li>
         <a class="title" href="/engineering-discipline/">Discipline</a>
-        <span class="dek">The method's portable core as a reference: 23 stack-independent engineering skills in full, grouped by theme.</span>
+        <span class="dek">The portable core as a reference: stack-independent engineering rules in full, grouped by theme, each citing the commits it was recovered from. Still maintained, as a <a href="https://github.com/AlexTavor/engineering-discipline">plugin</a>.</span>
         <a class="thumb-link" href="/engineering-discipline/"><img class="thumb" src="/assets/pdd-discipline.png" alt="The Engineering Discipline reference, skills grouped by theme with provenance links" loading="lazy"></a>
       </li>
     </ul>
-  </section>
 
-  <section class="col">
     <h2>Code</h2>
-    <ul>
-      <li>
-        <a class="title" href="https://github.com/AlexTavor/chdr">chdr</a>
-        <span class="dek">The orchestrator, with a post-mortem.</span>
-      </li>
-      <li>
-        <a class="title" href="https://github.com/AlexTavor/cave-public">cave-public</a>
-        <span class="dek">A browser-based simulation game on a custom data-driven engine.</span>
-      </li>
-      <li>
-        <a class="title" href="https://github.com/AlexTavor/rapport">rapport</a>
-        <span class="dek">Local-only analysis and graphing of relationships from text chat dumps.</span>
-      </li>
-      <li>
-        <a class="title" href="https://github.com/AlexTavor/dod">dod</a>
-        <span class="dek">A dashboard of dashboards: one supervisor that launches and frames every local dashboard in one admin UI.</span>
-      </li>
-    </ul>
-
-    <h2>Writing</h2>
-    <ul>
-      <li>
-        <a class="title" href="/it-worked-so-i-shut-it-down/">It worked, so I shut it down</a>
-        <span class="dek">Building an agentic coding orchestrator, and what working proved.</span>
-      </li>
-    </ul>
+    <p class="dek">Engines, authoring tools and local tooling are on
+    <a href="https://github.com/AlexTavor">GitHub</a>.</p>
   </section>
 
 </div>
